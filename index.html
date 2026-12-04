@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>えんつ〜る</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="えんつ〜る">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+  :root { --bg: #f4f7f7; --fg: #1d2b2b; --sub: #5a6b6b; --accent: #1f8f88; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #111818; --fg: #e8f0f0; --sub: #9fb0b0; --accent: #4cc3ba; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: -apple-system, "Hiragino Sans", sans-serif; }
+  main { max-width: 420px; margin: 0 auto; padding: 48px 16px; text-align: center; }
+  img { width: 112px; height: 112px; border-radius: 24px; }
+  h1 { font-size: 22px; margin: 16px 0 8px; }
+  p { color: var(--sub); line-height: 1.7; font-size: 15px; }
+  .step { text-align: left; background: rgba(127,127,127,.12); border-radius: 12px; padding: 12px 16px; margin-top: 16px; }
+  .step b { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.png" alt="">
+  <h1>えんつ〜る</h1>
+  <div id="msg"></div>
+</main>
+<script>
+(function () {
+  var KEY = 'entsuru_url';
+  var msg = document.getElementById('msg');
+  function ok(u) { return /^https:\/\/script\.google\.com\//.test(u); }
+  var fromHash = '';
+  try { fromHash = decodeURIComponent((location.hash || '').slice(1)); } catch (e) {}
+  var url = ok(fromHash) ? fromHash : '';
+  try {
+    if (url) localStorage.setItem(KEY, url);
+    else url = localStorage.getItem(KEY) || '';
+  } catch (e) {}
+  if (!ok(url)) url = '';
+  var standalone = window.navigator.standalone === true ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+
+  if (url && standalone) {
+    msg.innerHTML = '<p>開いています…</p>';
+    location.replace(url);
+  } else if (url) {
+    msg.innerHTML =
+      '<p>このページをホーム画面に置くと、えんつむのアイコンでえんつ〜るを開けます。</p>' +
+      '<div class="step"><p><b>1.</b> 画面下の共有ボタンを押す<br><b>2.</b>「ホーム画面に追加」を押す<br><b>3.</b>「Webアプリとして開く」がオンのまま「追加」</p></div>' +
+      '<p><a href="' + url.replace(/"/g, '') + '">今すぐ開く</a></p>';
+  } else {
+    msg.innerHTML = '<p>えんつ〜るの画面から、このページを開き直してください。</p>';
+  }
+})();
+</script>
+</body>
+</html>
